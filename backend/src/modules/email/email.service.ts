@@ -3,6 +3,16 @@ import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
 import { Transporter } from 'nodemailer';
 
+const SEND_TIMEOUT_MS = 10_000;
+
+interface LeadEmail {
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  message?: string;
+}
+
 @Injectable()
 export class EmailService {
   private transporter: Transporter;
@@ -12,6 +22,9 @@ export class EmailService {
       host: this.configService.get('EMAIL_HOST'),
       port: this.configService.get('EMAIL_PORT'),
       secure: true,
+      connectionTimeout: SEND_TIMEOUT_MS,
+      greetingTimeout: SEND_TIMEOUT_MS,
+      socketTimeout: SEND_TIMEOUT_MS,
       auth: {
         user: this.configService.get('EMAIL_USER'),
         pass: this.configService.get('EMAIL_PASSWORD'),
@@ -19,67 +32,58 @@ export class EmailService {
     });
   }
 
-  async sendLeadNotification(lead: {
-    name: string;
-    email: string;
-    phone?: string;
-    company?: string;
-    message?: string;
-  }): Promise<void> {
+  /**
+   * Envia o aviso de novo lead. Retorna true só se o provedor aceitou o e-mail.
+   * `saved: false` avisa que o lead não está no painel (banco indisponível).
+   */
+  async sendLeadNotification(
+    lead: LeadEmail,
+    { saved = true }: { saved?: boolean } = {},
+  ): Promise<boolean> {
     const notificationEmail = this.configService.get('NOTIFICATION_EMAIL');
     const emailFrom = this.configService.get('EMAIL_FROM');
     const resendApiKey = this.configService.get('RESEND_API_KEY');
 
     if (!notificationEmail || !emailFrom) {
       console.error('Email configuration is missing NOTIFICATION_EMAIL or EMAIL_FROM');
-      return;
+      return false;
     }
 
+    const subject = saved
+      ? `🔔 Novo Lead: ${lead.name}`
+      : `⚠️ Novo Lead (não salvo no painel): ${lead.name}`;
+    const html = this.getLeadNotificationTemplate(lead, saved);
+
     if (resendApiKey) {
-      await this.sendWithResend(lead, notificationEmail, emailFrom);
-      return;
+      return this.sendWithResend(resendApiKey, {
+        from: emailFrom,
+        to: [notificationEmail],
+        subject,
+        html,
+      });
     }
 
     const mailOptions = {
       from: emailFrom,
       to: notificationEmail,
-      subject: `🔔 Novo Lead: ${lead.name}`,
-      html: this.getLeadNotificationTemplate(lead),
+      subject,
+      html,
     };
 
     try {
       await this.transporter.sendMail(mailOptions);
-      console.log(`Email sent to ${notificationEmail} for lead: ${lead.name}`);
+      console.log('Lead notification sent via SMTP');
+      return true;
     } catch (error) {
       console.error('Error sending email via SMTP:', error);
+      return false;
     }
   }
 
   private async sendWithResend(
-    lead: {
-      name: string;
-      email: string;
-      phone?: string;
-      company?: string;
-      message?: string;
-    },
-    notificationEmail: string,
-    emailFrom: string,
-  ): Promise<void> {
-    const apiKey = this.configService.get('RESEND_API_KEY');
-
-    if (!apiKey) {
-      console.error('RESEND_API_KEY is not configured');
-      return;
-    }
-
-    const payload = {
-      from: emailFrom,
-      to: [notificationEmail],
-      subject: `🔔 Novo Lead: ${lead.name}`,
-      html: this.getLeadNotificationTemplate(lead),
-    };
-
+    apiKey: string,
+    payload: { from: string; to: string[]; subject: string; html: string },
+  ): Promise<boolean> {
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -88,27 +92,42 @@ export class EmailService {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
 
       if (!response.ok) {
         const text = await response.text();
         console.error('Error sending email via Resend:', response.status, text);
-        return;
+        return false;
       }
 
-      console.log(`Email sent via Resend to ${notificationEmail} for lead: ${lead.name}`);
+      console.log('Lead notification sent via Resend');
+      return true;
     } catch (error) {
       console.error('Error sending email via Resend:', error);
+      return false;
     }
   }
 
-  private getLeadNotificationTemplate(lead: {
-    name: string;
-    email: string;
-    phone?: string;
-    company?: string;
-    message?: string;
-  }): string {
+  // O formulário é público: o texto do visitante nunca entra como HTML no e-mail.
+  private escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  private getLeadNotificationTemplate(rawLead: LeadEmail, saved: boolean): string {
+    const lead = {
+      name: this.escapeHtml(rawLead.name),
+      email: this.escapeHtml(rawLead.email),
+      phone: this.escapeHtml(rawLead.phone ?? ''),
+      company: this.escapeHtml(rawLead.company ?? ''),
+      message: this.escapeHtml(rawLead.message ?? '').replace(/\r?\n/g, '<br>'),
+    };
+
     return `
       <!DOCTYPE html>
       <html>
@@ -165,6 +184,17 @@ export class EmailService {
           </div>
 
           <div class="content">
+            ${
+              saved
+                ? ''
+                : `
+            <div style="margin-bottom: 20px; padding: 15px; background: #fff3cd; border-left: 4px solid #f0ad4e; border-radius: 5px;">
+              <strong>⚠️ Este lead não foi salvo no painel.</strong><br>
+              O banco de dados não respondeu. Guarde este e-mail: ele é o único registro do contato.
+            </div>
+            `
+            }
+
             <div class="field">
               <div class="label">👤 Nome:</div>
               <div class="value">${lead.name}</div>

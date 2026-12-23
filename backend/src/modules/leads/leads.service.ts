@@ -10,6 +10,8 @@ import { CreateLeadDto } from './dto/create-lead.dto';
 import { UpdateLeadDto } from './dto/update-lead.dto';
 import { EmailService } from '../email/email.service';
 
+const DB_TIMEOUT_MS = 8_000;
+
 @Injectable()
 export class LeadsService {
   constructor(
@@ -55,10 +57,23 @@ export class LeadsService {
       .from('leads')
       .insert(createLeadDto)
       .select()
+      .abortSignal(AbortSignal.timeout(DB_TIMEOUT_MS))
       .single();
 
+    // Banco fora do ar não pode custar um cliente: o lead segue por e-mail.
+    // Só responde erro ao visitante se nem o e-mail for aceito.
     if (error) {
-      throw new InternalServerErrorException(error.message);
+      console.error('Error saving lead, falling back to email:', error.message);
+
+      const sent = await this.emailService.sendLeadNotification(createLeadDto, {
+        saved: false,
+      });
+
+      if (!sent) {
+        throw new InternalServerErrorException('Lead could not be saved or emailed');
+      }
+
+      return createLeadDto;
     }
 
     this.emailService

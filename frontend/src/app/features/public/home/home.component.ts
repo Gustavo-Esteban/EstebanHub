@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, afterNextRender, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -34,7 +34,7 @@ import { firstValueFrom } from 'rxjs';
               </a>
             </div>
             <div class="hero-trust">
-              <div class="trust-item">✅ Sem mensalidade</div>
+              <div class="trust-item">✅ Manutenção mensal opcional</div>
               <div class="trust-item">✅ Entrega garantida</div>
               <div class="trust-item">✅ Suporte incluído</div>
             </div>
@@ -990,10 +990,11 @@ import { firstValueFrom } from 'rxjs';
     }
   `]
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent {
+  private readonly cdr = inject(ChangeDetectorRef);
   featuredProjects: any[] = [];
   testimonials: any[] = [];
-  loadingProjects = false;
+  loadingProjects = true;
   contactForm: FormGroup;
   submitting = false;
   formSubmitted = false;
@@ -1014,15 +1015,15 @@ export class HomeComponent implements OnInit {
       company: [''],
       message: ['', Validators.required]
     });
-  }
 
-  ngOnInit() {
-    this.loadProjects();
-    this.loadTestimonials();
+    // Só no navegador: a página é gerada no build e não deve congelar dados da API.
+    afterNextRender(() => {
+      this.loadProjects();
+      this.loadTestimonials();
+    });
   }
 
   async loadProjects() {
-    this.loadingProjects = true;
     try {
       const all = await firstValueFrom(this.api.get<any[]>('projects'));
       this.featuredProjects = all.filter(p => p.featured).slice(0, 6);
@@ -1033,6 +1034,7 @@ export class HomeComponent implements OnInit {
       // fail silently on public page
     } finally {
       this.loadingProjects = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -1040,6 +1042,7 @@ export class HomeComponent implements OnInit {
     try {
       this.testimonials = await firstValueFrom(this.api.get<any[]>('testimonials'));
       this.testimonials = this.testimonials.slice(0, 3);
+      this.cdr.markForCheck();
     } catch (err) {
       // fail silently
     }
