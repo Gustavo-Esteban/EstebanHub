@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
@@ -194,6 +194,7 @@ import { firstValueFrom } from 'rxjs';
   `]
 })
 export class LeadsListComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   leads: any[] = [];
   filteredLeads: any[] = [];
   activeFilter = 'all';
@@ -217,6 +218,7 @@ export class LeadsListComponent implements OnInit {
       // leads may require auth - handled by interceptor
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -249,6 +251,7 @@ export class LeadsListComponent implements OnInit {
       await firstValueFrom(this.api.put(`leads/${lead.id}`, { status: newStatus }));
       lead.status = newStatus;
       this.applyFilter();
+      this.cdr.markForCheck();
     } catch (err: any) {
       alert('Erro ao atualizar status');
     }
@@ -259,6 +262,7 @@ export class LeadsListComponent implements OnInit {
       await firstValueFrom(this.api.put(`leads/${lead.id}`, { status: 'archived' }));
       lead.status = 'archived';
       this.applyFilter();
+      this.cdr.markForCheck();
     } catch (err: any) {
       alert('Erro ao arquivar lead');
     }
@@ -284,6 +288,7 @@ export class LeadsListComponent implements OnInit {
       alert('Erro ao salvar anotações');
     } finally {
       this.savingNotes = false;
+      this.cdr.markForCheck();
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ProjectsService } from '../../../core/services/projects.service';
@@ -501,6 +501,7 @@ interface Project {
   `]
 })
 export class ProjectListComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   projects: Project[] = [];
   filteredProjects: Project[] = [];
   filterStatus: string = 'all';
@@ -526,6 +527,7 @@ export class ProjectListComponent implements OnInit {
       this.error = err.message || 'Erro ao carregar projetos';
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -596,6 +598,7 @@ export class ProjectListComponent implements OnInit {
       alert('Erro ao excluir projeto: ' + err.message);
     } finally {
       this.deleting = false;
+      this.cdr.markForCheck();
     }
   }
 }

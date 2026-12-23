@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
@@ -129,6 +129,7 @@ import { firstValueFrom } from 'rxjs';
   `]
 })
 export class TestimonialsListComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   testimonials: any[] = [];
   loading = false;
   error: string | null = null;
@@ -148,6 +149,7 @@ export class TestimonialsListComponent implements OnInit {
       this.error = err.message || 'Erro ao carregar depoimentos';
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -173,6 +175,7 @@ export class TestimonialsListComponent implements OnInit {
       alert('Erro ao excluir: ' + err.message);
     } finally {
       this.deleting = false;
+      this.cdr.markForCheck();
     }
   }
 }

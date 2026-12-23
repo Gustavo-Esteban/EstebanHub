@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
@@ -196,6 +196,7 @@ import { AuthService } from '../../../core/services/auth.service';
   `]
 })
 export class LoginComponent {
+  private readonly cdr = inject(ChangeDetectorRef);
   loginForm: FormGroup;
   loading = false;
   errorMessage = '';
@@ -236,10 +237,14 @@ export class LoginComponent {
       const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/admin/dashboard';
       this.router.navigate([returnUrl]);
     } catch (error: any) {
-      this.errorMessage = error.message || 'Email ou senha incorretos';
+      this.errorMessage =
+        error.code === 'invalid_credentials'
+          ? 'Email ou senha incorretos'
+          : 'Não foi possível entrar. Tente novamente.';
       console.error('Login error:', error);
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 }

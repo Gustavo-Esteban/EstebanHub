@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -200,6 +200,7 @@ import { ProjectsService } from '../../../core/services/projects.service';
   `]
 })
 export class DashboardComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   stats = {
     totalLeads: 0,
     newLeads: 0,
@@ -224,6 +225,7 @@ export class DashboardComponent implements OnInit {
       next: (leads) => {
         this.stats.totalLeads = leads.length;
         this.stats.newLeads = leads.filter((l) => l.status === 'new').length;
+        this.cdr.markForCheck();
       },
       error: (error) => console.error('Error loading leads:', error),
     });
@@ -233,6 +235,7 @@ export class DashboardComponent implements OnInit {
       next: (projects) => {
         this.stats.totalProjects = projects.length;
         this.stats.publishedProjects = projects.filter((p) => p.status === 'published').length;
+        this.cdr.markForCheck();
       },
       error: (error) => console.error('Error loading projects:', error),
     });

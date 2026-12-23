@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -130,6 +130,7 @@ import { firstValueFrom } from 'rxjs';
   `]
 })
 export class TestimonialsFormComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   form: FormGroup;
   isEditMode = false;
   testimonialId: string | null = null;
@@ -169,6 +170,8 @@ export class TestimonialsFormComponent implements OnInit {
       this.form.patchValue(t);
     } catch (err: any) {
       this.errorMessage = err.message;
+    } finally {
+      this.cdr.markForCheck();
     }
   }
 
@@ -196,6 +199,7 @@ export class TestimonialsFormComponent implements OnInit {
       this.errorMessage = err.message || 'Erro ao salvar';
     } finally {
       this.saving = false;
+      this.cdr.markForCheck();
     }
   }
 }
