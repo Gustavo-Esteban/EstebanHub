@@ -1,7 +1,8 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
+import { SeoService } from '../../../core/seo/seo.service';
 import { firstValueFrom } from 'rxjs';
 
 @Component({
@@ -147,6 +148,8 @@ import { firstValueFrom } from 'rxjs';
 })
 export class PortfolioDetailComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly seo = inject(SeoService);
+  private readonly router = inject(Router);
   project: any = null;
   loading = false;
   lightboxImage: string | null = null;
@@ -164,8 +167,13 @@ export class PortfolioDetailComponent implements OnInit {
     this.loading = true;
     try {
       this.project = await firstValueFrom(this.api.get<any>(`projects/slug/${slug}`));
+      this.seo.apply(`${this.project.title} | EstebanHub`, this.router.url, {
+        description: this.project.short_description,
+        image: this.project.thumbnail_url || undefined,
+      });
     } catch (err) {
       this.project = null;
+      this.seo.apply('Projeto não encontrado | EstebanHub', this.router.url, { noindex: true });
     } finally {
       this.loading = false;
       this.cdr.markForCheck();

@@ -10,13 +10,19 @@ export const routes: Routes = [
   // Public routes (wrapped in PublicLayout with navbar + footer)
   {
     path: '',
-    title: 'Estebanhub',
     loadComponent: () =>
       import('./layout/public-layout/public-layout.component').then((m) => m.PublicLayoutComponent),
     children: [
       {
         path: '',
         pathMatch: 'full',
+        title: 'Criação de sites, lojas virtuais e landing pages | EstebanHub',
+        data: {
+          seo: {
+            description:
+              'Criação de sites institucionais, lojas virtuais e landing pages por quem tem 6 anos de experiência em XP, Bradesco e TIM. Peça um orçamento grátis.',
+          },
+        },
         loadComponent: () =>
           import('./features/public/home/home.component').then((m) => m.HomeComponent),
       },
@@ -27,11 +33,25 @@ export const routes: Routes = [
       },
       {
         path: 'servicos',
+        title: 'Serviços: site, loja virtual, landing page e SEO | EstebanHub',
+        data: {
+          seo: {
+            description:
+              'Sites institucionais, lojas virtuais, landing pages, manutenção e SEO. Veja o que está incluído em cada serviço e como trabalhamos.',
+          },
+        },
         loadChildren: () =>
           import('./features/public/services/services.routes').then((m) => m.servicesRoutes),
       },
       {
         path: 'sobre',
+        title: 'Sobre a EstebanHub | Estratégia, design e código',
+        data: {
+          seo: {
+            description:
+              'Conheça a EstebanHub e Gustavo Esteban: mais de 6 anos de experiência em XP Investimentos, Bradesco e TIM para criar sites que geram contatos e vendas.',
+          },
+        },
         loadComponent: () =>
           import('./features/public/about/about.component').then((m) => m.AboutComponent),
       },
@@ -41,6 +61,8 @@ export const routes: Routes = [
   // Admin login (public)
   {
     path: 'admin/login',
+    title: 'Painel | EstebanHub',
+    data: { seo: { noindex: true } },
     loadComponent: () =>
       import('./features/admin/login/login.component').then((m) => m.LoginComponent),
   },
@@ -48,6 +70,8 @@ export const routes: Routes = [
   // Admin routes (protected)
   {
     path: 'admin',
+    title: 'Painel | EstebanHub',
+    data: { seo: { noindex: true } },
     canActivate: [authGuard],
     children: [
       {

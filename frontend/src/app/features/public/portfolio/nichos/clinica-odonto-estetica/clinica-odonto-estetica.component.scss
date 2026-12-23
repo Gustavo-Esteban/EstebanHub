@@ -84,7 +84,7 @@ header.scrolled{background:rgba(6,17,14,.78);backdrop-filter:blur(18px);border-b
   box-shadow:0 18px 40px rgba(20,149,124,.5)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:1100px){.badge-rot{display:none}}
-.hero-inner{position:relative;z-index:2;width:100%;padding:180px 0 0}
+.hero-inner{position:relative;z-index:2;width:100%;padding:180px 30px 0}
 .hero h1{font-size:clamp(4rem,10.5vw,9.6rem);letter-spacing:-.015em;margin:24px 0 10px;
   text-shadow:0 30px 80px rgba(0,0,0,.5)}
 .hero h1 em{font-style:italic;font-weight:400;

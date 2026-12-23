@@ -61,7 +61,7 @@ header.scrolled{background:rgba(4,22,29,.84);backdrop-filter:blur(18px);border-b
   background:radial-gradient(circle,rgba(255,198,92,.5),rgba(245,166,35,.16) 46%,transparent 68%);
   animation:sunPulse 5s ease-in-out infinite}
 @keyframes sunPulse{50%{transform:scale(1.1);opacity:.82}}
-.hero-inner{position:relative;z-index:3;width:100%;padding:172px 0 0}
+.hero-inner{position:relative;z-index:3;width:100%;padding:172px 30px 0}
 .hero h1{font-size:clamp(3.4rem,8.6vw,7.6rem);font-weight:800;margin:22px 0 24px}
 .hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--amber2),var(--amber) 55%,#ff7a1a);
   -webkit-background-clip:text;background-clip:text;color:transparent}

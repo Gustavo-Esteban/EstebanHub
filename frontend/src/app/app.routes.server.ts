@@ -8,10 +8,10 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'portfolio', renderMode: RenderMode.Prerender },
   { path: 'servicos', renderMode: RenderMode.Prerender },
   { path: 'sobre', renderMode: RenderMode.Prerender },
-  // As demos por nicho usam window/document e GSAP direto no ngAfterViewInit:
-  // são renderizadas só no navegador.
+  // Nas demos por nicho só a moldura vai para o HTML (título, descrição e prévia
+  // de link); a demo usa window e GSAP e é montada no navegador.
   ...NICHOS.map(
-    (n): ServerRoute => ({ path: `portfolio/${n.slug}`, renderMode: RenderMode.Client })
+    (n): ServerRoute => ({ path: `portfolio/${n.slug}`, renderMode: RenderMode.Prerender })
   ),
   {
     path: '**',
