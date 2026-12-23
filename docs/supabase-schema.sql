@@ -115,7 +115,7 @@ INSERT INTO settings (
 ) VALUES (
   'EstebanHub',
   'contato@estebanhub.com',
-  '5511999999999',
+  '5511970397086',
   'EstebanHub - Criação de Sites e Landing Pages',
   'Desenvolvimento de sites institucionais, e-commerce e landing pages com foco em conversão e performance.'
 );

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
@@ -85,7 +85,7 @@ import { firstValueFrom } from 'rxjs';
         <section class="nav-section">
           <div class="container">
             <a [routerLink]="['/portfolio']" class="btn-back">← Ver Todos os Projetos</a>
-            <a href="https://wa.me/5511999999999" target="_blank" class="btn-cta">
+            <a href="https://wa.me/5511970397086" target="_blank" class="btn-cta">
               💬 Solicitar Projeto Similar
             </a>
           </div>
@@ -146,6 +146,7 @@ import { firstValueFrom } from 'rxjs';
   `]
 })
 export class PortfolioDetailComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   project: any = null;
   loading = false;
   lightboxImage: string | null = null;
@@ -167,6 +168,7 @@ export class PortfolioDetailComponent implements OnInit {
       this.project = null;
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 

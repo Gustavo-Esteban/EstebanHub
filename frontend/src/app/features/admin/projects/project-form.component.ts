@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -483,6 +483,7 @@ import { ProjectsService } from '../../../core/services/projects.service';
   `]
 })
 export class ProjectFormComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   projectForm: FormGroup;
   isEditMode = false;
   projectId: string | null = null;
@@ -559,6 +560,7 @@ export class ProjectFormComponent implements OnInit {
       this.errorMessage = err.message || 'Erro ao carregar projeto';
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -654,6 +656,7 @@ export class ProjectFormComponent implements OnInit {
       this.errorMessage = err.message || 'Erro ao salvar projeto';
     } finally {
       this.saving = false;
+      this.cdr.markForCheck();
     }
   }
 }

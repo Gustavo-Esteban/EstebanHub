@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
@@ -201,6 +201,7 @@ import { firstValueFrom } from 'rxjs';
   `]
 })
 export class SettingsComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   settingsForm: FormGroup;
   loading = false;
   saving = false;
@@ -243,6 +244,7 @@ export class SettingsComponent implements OnInit {
       // Settings may not exist yet - that's okay
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -256,11 +258,15 @@ export class SettingsComponent implements OnInit {
     try {
       await firstValueFrom(this.api.put('settings', this.settingsForm.value));
       this.savedSuccess = true;
-      setTimeout(() => { this.savedSuccess = false; }, 4000);
+      setTimeout(() => {
+        this.savedSuccess = false;
+        this.cdr.markForCheck();
+      }, 4000);
     } catch (err: any) {
       this.errorMessage = err.message || 'Erro ao salvar configurações';
     } finally {
       this.saving = false;
+      this.cdr.markForCheck();
     }
   }
 }

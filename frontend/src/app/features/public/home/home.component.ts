@@ -3,7 +3,10 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, timeout } from 'rxjs';
+
+// A API dorme quando fica sem uso e pode levar quase um minuto para acordar.
+const SEND_TIMEOUT_MS = 90_000;
 
 @Component({
   selector: 'app-home',
@@ -984,9 +987,12 @@ import { firstValueFrom } from 'rxjs';
     @media (max-width: 768px) {
       .hero-title { font-size: 36px; }
       .section-header h2 { font-size: 30px; }
-      .projects-grid { grid-template-columns: 1fr; }
+      .projects-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
       .form-row { grid-template-columns: 1fr; }
-      .about-stats { grid-template-columns: 1fr 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .stat-card { padding: 24px 10px; }
+      .stat-number { font-size: 36px; }
     }
   `]
 })
@@ -1067,13 +1073,14 @@ export class HomeComponent {
         ...this.contactForm.value,
         source: 'contact-form'
       };
-      await firstValueFrom(this.api.post('leads', payload));
+      await firstValueFrom(this.api.post('leads', payload).pipe(timeout(SEND_TIMEOUT_MS)));
       this.formSubmitted = true;
       this.contactForm.reset();
     } catch (err: any) {
       this.formError = 'Erro ao enviar mensagem. Tente novamente ou nos contate via WhatsApp.';
     } finally {
       this.submitting = false;
+      this.cdr.markForCheck();
     }
   }
 }
