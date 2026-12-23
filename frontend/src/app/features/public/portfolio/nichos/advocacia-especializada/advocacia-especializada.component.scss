@@ -77,7 +77,7 @@ header.scrolled{background:rgba(6,13,24,.8);backdrop-filter:blur(20px) saturate(
 .hero-side{position:absolute;right:44px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
   z-index:3;letter-spacing:.44em;font-size:.68rem;font-weight:800;text-transform:uppercase;color:rgba(244,227,186,.85)}
 @media(max-width:900px){.hero-side{display:none}}
-.hero-inner{position:relative;z-index:3;width:100%;padding:190px 0 0}
+.hero-inner{position:relative;z-index:3;width:100%;padding:190px 30px 0}
 .hero h1{font-size:clamp(3.4rem,8.2vw,7.6rem);font-weight:800;letter-spacing:-.012em;max-width:12.5ch;margin:24px 0 10px}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:block;transform:translateY(112%)}

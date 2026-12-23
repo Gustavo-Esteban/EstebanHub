@@ -4,6 +4,10 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
 
+# Um endereço só: a API aceita apenas o domínio sem www e o Google trataria como dois sites.
+RewriteCond %{HTTP_HOST} ^www\.estebanhub\.com$ [NC]
+RewriteRule ^ https://estebanhub.com%{REQUEST_URI} [R=301,L]
+
 # Arquivos reais (js, css, imagens) são servidos direto.
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
@@ -15,5 +19,5 @@ RewriteRule ^(.+?)/?$ /$1/index.html [L]
 # Home.
 RewriteRule ^$ /index.html [L]
 
-# Demais rotas (admin, cases, modelos por nicho): app carregado no navegador.
+# Demais rotas (admin, cases): app carregado no navegador.
 RewriteRule ^ /index.csr.html [L]

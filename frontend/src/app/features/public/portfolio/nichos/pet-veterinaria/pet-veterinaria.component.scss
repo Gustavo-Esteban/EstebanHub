@@ -54,7 +54,7 @@ header.scrolled{background:rgba(13,43,33,.85);backdrop-filter:blur(18px);border-
   background:radial-gradient(circle,rgba(255,122,89,.5),transparent 65%);border-radius:58% 42% 55% 45%/50% 58% 42% 50%;
   animation:blobMorph 12s ease-in-out infinite alternate}
 @keyframes blobMorph{to{border-radius:45% 55% 42% 58%/58% 44% 56% 42%;transform:rotate(14deg) scale(1.08)}}
-.hero-inner{position:relative;z-index:2;width:100%;padding:170px 0 0}
+.hero-inner{position:relative;z-index:2;width:100%;padding:170px 30px 0}
 .hero h1{font-size:clamp(3.4rem,8.6vw,7.6rem);font-weight:700;margin:22px 0 24px;max-width:12ch}
 .hero h1 .coral{color:var(--coral)}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--cream)}

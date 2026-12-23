@@ -39,7 +39,7 @@ header.scrolled{background:rgba(7,9,8,.84);backdrop-filter:blur(18px);border-bot
 @keyframes heroCrossfade{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,4,.55),transparent 32%,rgba(4,6,4,.4) 60%,var(--bg) 100%),linear-gradient(90deg,rgba(4,6,4,.78),transparent 64%)}
 .hero-slash{position:absolute;right:-6vw;top:-10%;width:34vw;height:130%;background:linear-gradient(180deg,rgba(184,241,53,.20),rgba(184,241,53,0));transform:skewX(-14deg);z-index:1;pointer-events:none}
-.hero-inner{position:relative;z-index:2;width:100%;padding:170px 0 0}
+.hero-inner{position:relative;z-index:2;width:100%;padding:170px 30px 0}
 .line-mask{display:block;overflow:hidden}
 .line-mask>span{display:block;transform:translateY(112%)}
 :host(.no-gsap) .line-mask>span{transform:none;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) both}
