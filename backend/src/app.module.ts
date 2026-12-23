@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { InternalErrorFilter } from './common/filters/internal-error.filter';
 import { SupabaseModule } from './config/supabase.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { EmailModule } from './modules/email/email.module';
@@ -39,6 +40,10 @@ import { UploadModule } from './modules/upload/upload.module';
   controllers: [AppController],
   providers: [
     AppService,
+    {
+      provide: APP_FILTER,
+      useClass: InternalErrorFilter,
+    },
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,

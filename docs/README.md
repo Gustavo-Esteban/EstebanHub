@@ -28,7 +28,8 @@ Bem-vindo à documentação do projeto EstebanHub!
 
 - **[supabase-storage.sql](supabase-storage.sql)** - Configuração de Storage
   - 3 buckets (project-images, client-photos, assets)
-  - Policies de acesso
+
+- **[supabase-seguranca.sql](supabase-seguranca.sql)** - Define o admin e fecha o acesso direto ao banco
 
 ## 🚀 Quick Start
 
@@ -191,7 +192,7 @@ npm run backend:dev
 ### ✅ PODE EXPOR (frontend):
 
 - `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
+- Chave publicável do Supabase (`sb_publishable_...`)
 
 ## 🆘 Suporte
 

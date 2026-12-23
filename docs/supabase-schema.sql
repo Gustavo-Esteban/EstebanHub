@@ -163,68 +163,10 @@ CREATE TRIGGER update_settings_updated_at BEFORE UPDATE ON settings
 -- ROW LEVEL SECURITY (RLS)
 -- ============================================
 
--- Enable RLS
+-- O site e o painel falam só com a API, que usa a chave secreta e ignora o RLS.
+-- RLS ligado e sem nenhuma policy: ninguém mais lê nem grava, nem usuários logados.
 ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
-
--- PUBLIC READ POLICIES (site público pode ler dados publicados)
-
--- Projects: público pode ver apenas projetos publicados
-CREATE POLICY "Public can view published projects"
-  ON projects FOR SELECT
-  USING (status = 'published');
-
--- Testimonials: público pode ver apenas depoimentos publicados
-CREATE POLICY "Public can view published testimonials"
-  ON testimonials FOR SELECT
-  USING (status = 'published');
-
--- Services: público pode ver apenas serviços publicados
-CREATE POLICY "Public can view published services"
-  ON services FOR SELECT
-  USING (status = 'published');
-
--- Settings: público pode ler configurações
-CREATE POLICY "Public can view settings"
-  ON settings FOR SELECT
-  USING (true);
-
--- Leads: público pode inserir leads (formulário de contato)
-CREATE POLICY "Public can insert leads"
-  ON leads FOR INSERT
-  WITH CHECK (true);
-
--- ADMIN POLICIES (apenas usuários autenticados têm acesso total)
-
--- Projects: admin pode fazer tudo
-CREATE POLICY "Authenticated users can manage projects"
-  ON projects FOR ALL
-  USING (auth.role() = 'authenticated')
-  WITH CHECK (auth.role() = 'authenticated');
-
--- Testimonials: admin pode fazer tudo
-CREATE POLICY "Authenticated users can manage testimonials"
-  ON testimonials FOR ALL
-  USING (auth.role() = 'authenticated')
-  WITH CHECK (auth.role() = 'authenticated');
-
--- Leads: admin pode ver e atualizar
-CREATE POLICY "Authenticated users can manage leads"
-  ON leads FOR ALL
-  USING (auth.role() = 'authenticated')
-  WITH CHECK (auth.role() = 'authenticated');
-
--- Services: admin pode fazer tudo
-CREATE POLICY "Authenticated users can manage services"
-  ON services FOR ALL
-  USING (auth.role() = 'authenticated')
-  WITH CHECK (auth.role() = 'authenticated');
-
--- Settings: admin pode atualizar
-CREATE POLICY "Authenticated users can update settings"
-  ON settings FOR UPDATE
-  USING (auth.role() = 'authenticated')
-  WITH CHECK (auth.role() = 'authenticated');

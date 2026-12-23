@@ -18,7 +18,7 @@
         "hostinger-api-mcp@latest"
       ],
       "env": {
-        "API_TOKEN": "sHhMJrlqjmADijBagtefgflK5vcgejO7D0iwcMht25850f12"
+        "API_TOKEN": "${input:api_token}"
       }
     }
   }

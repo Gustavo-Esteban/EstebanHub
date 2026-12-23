@@ -15,7 +15,7 @@ export class AuthService {
     });
 
     if (error) {
-      throw new UnauthorizedException(error.message);
+      throw new UnauthorizedException('Invalid credentials');
     }
 
     return {
@@ -34,7 +34,7 @@ export class AuthService {
     const { error } = await this.supabase.auth.admin.signOut(token);
 
     if (error) {
-      throw new UnauthorizedException(error.message);
+      throw new UnauthorizedException('Invalid token');
     }
 
     return { message: 'Successfully signed out' };
