@@ -1,0 +1,234 @@
+<div class="progress"></div>
+<div class="glow" id="glow"></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="sun"></span><span>Lume<span>Solar</span><small>Energia que se paga</small></span></a>
+  <nav>
+    <a href="#simulador">Simulador</a>
+    <a href="#solucoes">Soluções</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn" href="#simulador">Simular economia</a>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="hero-media">
+    <img src="assets/portfolio/solar-hero.jpg" alt="Painéis solares em telhado residencial ao pôr do sol">
+    <img class="slide-b" src="assets/portfolio/solar-paineis.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Energia solar residencial e comercial</span>
+    <h1>
+      <span class="line-mask"><span>Sua conta de luz,</span></span>
+      <span class="line-mask"><span><em>pagando seu telhado.</em></span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="lead">Descubra em segundos quanto você economizaria por mês com painéis solares,
+      quantos painéis precisa e em quanto tempo o sistema se paga.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#simulador">Calcular minha economia →</a>
+        <a class="btn ghost" href="#solucoes">Ver soluções</a>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div><b><span data-count="25" data-suffix=" anos">0</span></b><span>vida útil dos painéis</span></div>
+      <div><b><span data-count="100" data-suffix="%">0</span></b><span>projeto sob medida</span></div>
+      <div><b>1 visita</b><span>avaliação do telhado</span></div>
+      <div><b>R$ 0</b><span>para simular e orçar</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee"><div class="marquee-track" id="marquee-track"></div></div>
+
+<section id="simulador"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Simulador de economia</span>
+    <h2>Quanto o sol pode <em>te devolver?</em></h2>
+    <p>Arraste o valor da sua conta e escolha o tipo de imóvel. O resultado muda na hora.</p>
+  </div>
+  <div class="sim" data-reveal>
+    <div>
+      <div class="field">
+        <label>Sua conta de luz mensal <output id="out-conta">R$ 800</output></label>
+        <input type="range" id="in-conta" min="200" max="3000" step="50" value="800">
+      </div>
+      <p class="pick-label">Tipo de imóvel</p>
+      <div class="chips" id="tipo-chips">
+        <button class="chip active" type="button" data-fator="1">Casa</button>
+        <button class="chip" type="button" data-fator="1.12">Comércio</button>
+        <button class="chip" type="button" data-fator="1.22">Indústria</button>
+        <button class="chip" type="button" data-fator="0.94">Rural</button>
+      </div>
+      <p style="color:var(--muted);margin-top:32px;font-size:1.02rem">O cálculo considera tarifa ilustrativa,
+      geração média regional e a taxa mínima da distribuidora. Na visita técnica, medimos seu telhado,
+      sombreamento e consumo real para o orçamento fechado.</p>
+      <ul class="check">
+        <li>Projeto e homologação inclusos</li>
+        <li>Monitoramento da geração pelo celular</li>
+        <li>Parcelamento do sistema disponível</li>
+      </ul>
+    </div>
+    <div class="sim-result">
+      <span class="cap">Economia estimada</span>
+      <b class="economia" id="out-economia">R$ 0/mês</b>
+      <p id="out-anual">Cerca de R$ 0 por ano de volta no seu bolso.</p>
+      <div class="spec">
+        <div><span>Painéis</span><b id="out-paineis">—</b></div>
+        <div><span>Sistema</span><b id="out-kwp">—</b></div>
+        <div><span>Payback</span><b id="out-payback">—</b></div>
+      </div>
+      <div class="bars">
+        <figure><i class="b1" id="bar-antes" style="height:104px"></i><figcaption>Conta hoje</figcaption></figure>
+        <figure><i class="b2" id="bar-depois" style="height:16px"></i><figcaption>Com solar</figcaption></figure>
+      </div>
+      <a class="btn" href="#contato">Quero o orçamento exato →</a>
+      <p class="sim-note">Simulação ilustrativa. Valores reais dependem de tarifa, telhado,
+      sombreamento e consumo; confirmados na visita técnica gratuita.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="solucoes" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Soluções</span>
+    <h2>Um sistema para cada <em>telhado</em></h2>
+    <p>Do apartamento de cobertura à indústria: projeto dimensionado pelo seu consumo, não por pacote pronto.</p>
+  </div>
+  <div class="grid3">
+    <article class="card" data-reveal>
+      <div class="thumb"><img src="assets/portfolio/solar-hero.jpg" alt="Casa com painéis solares"></div>
+      <div class="body"><span class="num">01 · RESIDENCIAL</span><h3>Casas e condomínios</h3>
+        <p>Conta de luz sob controle, valorização do imóvel e ar-condicionado sem culpa.</p>
+        <a href="#simulador">Simular para minha casa →</a></div>
+    </article>
+    <article class="card" data-reveal>
+      <div class="thumb"><img src="assets/portfolio/solar-paineis.jpg" alt="Instalação de painéis solares" style="object-position:70% 30%"></div>
+      <div class="body"><span class="num">02 · COMERCIAL</span><h3>Comércios e indústrias</h3>
+        <p>Energia é custo fixo: reduza a fatura e proteja a margem de reajustes de tarifa.</p>
+        <a href="#simulador">Simular para minha empresa →</a></div>
+    </article>
+    <article class="card" data-reveal>
+      <div class="thumb"><img src="assets/portfolio/solar-hero.jpg" alt="Painéis solares ao entardecer" style="object-position:22% 78%"></div>
+      <div class="body"><span class="num">03 · RURAL</span><h3>Propriedades rurais</h3>
+        <p>Irrigação, ordenha e refrigeração com energia gerada na própria fazenda.</p>
+        <a href="#simulador">Simular para minha propriedade →</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="como-funciona" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Como funciona</span>
+    <h2>Do sol à tomada, <em>sem dor de cabeça</em></h2>
+  </div>
+  <div class="steps" data-reveal>
+    <div class="step" data-n="1"><b>Etapa 01</b><h3>Simulação e visita</h3>
+      <p>Você simula aqui, agendamos a visita e medimos telhado e consumo real.</p></div>
+    <div class="step" data-n="2"><b>Etapa 02</b><h3>Projeto e orçamento</h3>
+      <p>Dimensionamento, equipamentos e valor fechado por escrito, com parcelamento.</p></div>
+    <div class="step" data-n="3"><b>Etapa 03</b><h3>Instalação</h3>
+      <p>Equipe própria, instalação limpa e homologação junto à distribuidora.</p></div>
+    <div class="step" data-n="4"><b>Etapa 04</b><h3>Geração e economia</h3>
+      <p>Sistema ligado, app de monitoramento e a conta caindo já no mês seguinte.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Galeria</span>
+    <h2>Telhados que já <em>trabalham</em></h2>
+  </div>
+  <div class="gallery" data-reveal>
+    <figure><img src="assets/portfolio/solar-hero.jpg" alt="Telhado solar residencial">
+      <figcaption><b>Residencial premium</b><span>Design que valoriza a casa</span></figcaption></figure>
+    <figure><img src="assets/portfolio/solar-paineis.jpg" alt="Instalador em painel solar">
+      <figcaption><b>Instalação própria</b><span>Equipe certificada</span></figcaption></figure>
+    <figure><img src="assets/portfolio/solar-paineis.jpg" alt="Painéis refletindo o céu" style="object-position:25% 80%">
+      <figcaption><b>Alta eficiência</b><span>Painéis de última geração</span></figcaption></figure>
+    <figure><img src="assets/portfolio/solar-hero.jpg" alt="Casa ao entardecer com energia solar" style="object-position:78% 32%">
+      <figcaption><b>Pôr do sol pago</b><span>Créditos para a noite</span></figcaption></figure>
+    <figure><img src="assets/portfolio/solar-hero.jpg" alt="Detalhe de painéis" style="object-position:45% 88%">
+      <figcaption><b>Monitoramento</b><span>Geração no seu celular</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="duvidas" class="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <h2>Antes de instalar, <em>tire suas dúvidas</em></h2>
+  </div>
+  <details data-reveal><summary>Em quanto tempo o sistema se paga?</summary>
+    <p>Depende da conta, da tarifa e do tamanho do sistema. No simulador acima você vê uma estimativa;
+    na visita técnica calculamos o payback exato do seu caso, por escrito.</p></details>
+  <details data-reveal><summary>E em dias nublados ou à noite?</summary>
+    <p>O sistema gera menos em dias nublados e não gera à noite, mas o excedente dos dias de sol vira
+    crédito na distribuidora e abate o consumo noturno, dentro das regras vigentes.</p></details>
+  <details data-reveal><summary>Preciso trocar o telhado ou fazer obra?</summary>
+    <p>Na maioria dos casos, não. Avaliamos a estrutura na visita; os painéis são fixados com suportes
+    próprios e a instalação costuma levar poucos dias.</p></details>
+  <details data-reveal><summary>Dá para parcelar?</summary>
+    <p>Sim, trabalhamos com financiamento e parcelamento do sistema. Em muitos casos, a parcela fica
+    próxima do valor que você já paga na conta de luz.</p></details>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap">
+  <div class="cta" data-reveal>
+    <div class="cta-bg"><img src="assets/portfolio/solar-paineis.jpg" alt=""></div>
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">Visita técnica gratuita</span>
+        <h2>Descubra o número exato <em>do seu telhado</em></h2>
+        <p class="lead2">Preencha ao lado ou chame no WhatsApp. Agendamos a visita e você recebe
+        projeto e orçamento fechado, sem compromisso.</p>
+        <ul class="check">
+          <li>Visita e orçamento sem custo</li>
+          <li>Payback calculado por escrito</li>
+          <li>Parcelamento disponível</li>
+        </ul>
+      </div>
+      <form (ngSubmit)="enviar()">
+        <div class="form-fields" *ngIf="!enviado">
+          <h3>Solicitar orçamento</h3>
+          <p>Leva menos de 1 minuto.</p>
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" [(ngModel)]="nome" type="text" placeholder="Como podemos te chamar?" required>
+          <label for="whats">WhatsApp</label>
+          <input id="whats" name="whats" [(ngModel)]="whats" type="tel" placeholder="(00) 90000-0000" required>
+          <label for="interesse">Tipo de imóvel</label>
+          <select id="interesse" name="interesse" [(ngModel)]="interesse">
+            <option>Casa</option>
+            <option>Comércio</option>
+            <option>Indústria</option>
+            <option>Propriedade rural</option>
+            <option>Condomínio</option>
+          </select>
+          <button class="btn" type="submit">Enviar e agendar visita →</button>
+          <p class="form-note">Seus dados ficam só com a Lume Solar. Sem spam.</p>
+        </div>
+        <div class="success" *ngIf="enviado" style="display:block">
+          <div class="ring">✓</div>
+          <h3>Recebido!</h3>
+          <p>Demonstração: na versão real, este pedido cai direto no WhatsApp/CRM da empresa.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div>
+    <a class="logo" href="#"><span class="sun"></span><span>Lume<span>Solar</span><small>Energia que se paga</small></span></a>
+    <p style="margin-top:18px">Av. Exemplo, 4000 · Distrito Industrial<br>Seg a Sex, 8h às 18h</p>
+  </div>
+  <div>
+    <p><b>Contato</b><br>WhatsApp: (00) 90000-0000<br>E-mail: contato@exemplo.com.br</p>
+    <span class="demo-tag">Projeto demonstrativo · criado por EstebanHub</span>
+  </div>
+</div></footer>
+<a class="wa" href="#contato"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp</a>

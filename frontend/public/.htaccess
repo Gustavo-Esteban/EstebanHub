@@ -1,0 +1,19 @@
+# Site estático Angular (Hostinger). Enviado junto com o build.
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteBase /
+
+# Arquivos reais (js, css, imagens) são servidos direto.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Páginas geradas no build: /sobre -> /sobre/index.html
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+?)/?$ /$1/index.html [L]
+
+# Home.
+RewriteRule ^$ /index.html [L]
+
+# Demais rotas (admin, cases, modelos por nicho): app carregado no navegador.
+RewriteRule ^ /index.csr.html [L]

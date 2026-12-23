@@ -1,10 +1,16 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { nichoRoutes } from './features/public/portfolio/nichos/nichos.catalog';
 
 export const routes: Routes = [
+  // Landing pages demonstrativas por nicho (/portfolio/<nicho>), em tela cheia, sem navbar do site.
+  // Precisam vir antes do layout público para não caírem em portfolio/:slug.
+  ...nichoRoutes,
+
   // Public routes (wrapped in PublicLayout with navbar + footer)
   {
     path: '',
+    title: 'Estebanhub',
     loadComponent: () =>
       import('./layout/public-layout/public-layout.component').then((m) => m.PublicLayoutComponent),
     children: [

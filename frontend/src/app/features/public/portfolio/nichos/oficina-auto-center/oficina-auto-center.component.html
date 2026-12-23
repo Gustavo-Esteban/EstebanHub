@@ -1,0 +1,237 @@
+<div class="progress"></div>
+<div class="glow"></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#">TORQUE<span>.</span><small>Auto Center</small></a>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="#galeria">A oficina</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn" href="#orcamento">Montar orçamento</a>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="hero-media">
+    <img src="assets/portfolio/oficina-hero.jpg" alt="Carro esportivo no elevador da Torque Auto Center">
+    <img class="slide-b" src="assets/portfolio/oficina-mecanico.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-stripes" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Revisão · Freios · Suspensão · Diagnóstico</span>
+    <h1>
+      <span class="line-mask"><span>Seu carro,</span></span>
+      <span class="line-mask"><span class="fire">sem surpresa</span></span>
+      <span class="line-mask"><span class="outline">na revisão.</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="lead">Orçamento fechado antes de começar, foto e vídeo do serviço no seu WhatsApp
+      e peça velha devolvida na caixa. Transparência de verdade.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#orcamento">Montar meu orçamento →</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div><b><span data-count="40" data-suffix="+">0</span></b><span>itens verificados</span></div>
+      <div><b><span data-count="100" data-suffix="%">0</span></b><span>orçamento antes</span></div>
+      <div><b><span data-count="12" data-suffix="x">0</span></b><span>parcelamento</span></div>
+      <div><b><span data-count="0" data-suffix="">0</span></b><span>surpresas na conta</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee"><div class="marquee-track" id="marquee-track"></div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Serviços</span>
+    <h2>O que a gente <em>resolve</em></h2>
+    <p>Preço ilustrativo na vitrine, valor fechado no orçamento. Toque num serviço e ele entra na sua simulação.</p>
+  </div>
+  <div class="grid3">
+    <article class="card" data-reveal data-service="Revisão completa"><span class="num">01</span>
+      <div class="price"><span>a partir de</span><b>R$ 349</b></div>
+      <h3>Revisão completa</h3><p>Checklist de 40+ itens com relatório fotográfico enviado no seu WhatsApp.</p>
+      <a href="#orcamento">Adicionar ao orçamento →</a></article>
+    <article class="card" data-reveal data-service="Freios"><span class="num">02</span>
+      <div class="price"><span>a partir de</span><b>R$ 289</b></div>
+      <h3>Freios</h3><p>Pastilhas, discos e fluido com medição de espessura mostrada para você.</p>
+      <a href="#orcamento">Adicionar ao orçamento →</a></article>
+    <article class="card" data-reveal data-service="Suspensão"><span class="num">03</span>
+      <div class="price"><span>a partir de</span><b>R$ 449</b></div>
+      <h3>Suspensão</h3><p>Amortecedores, buchas e alinhamento para o carro voltar a andar macio.</p>
+      <a href="#orcamento">Adicionar ao orçamento →</a></article>
+    <article class="card" data-reveal data-service="Diagnóstico eletrônico"><span class="num">04</span>
+      <div class="price"><span>a partir de</span><b>R$ 149</b></div>
+      <h3>Diagnóstico eletrônico</h3><p>Scanner profissional e teste de componentes antes de trocar qualquer peça.</p>
+      <a href="#orcamento">Adicionar ao orçamento →</a></article>
+    <article class="card" data-reveal data-service="Ar-condicionado"><span class="num">05</span>
+      <div class="price"><span>a partir de</span><b>R$ 199</b></div>
+      <h3>Ar-condicionado</h3><p>Carga de gás, higienização e caça-vazamento com teste de pressão.</p>
+      <a href="#orcamento">Adicionar ao orçamento →</a></article>
+    <article class="card" data-reveal data-service="Troca de óleo e filtros"><span class="num">06</span>
+      <div class="price"><span>a partir de</span><b>R$ 229</b></div>
+      <h3>Óleo e filtros</h3><p>Óleo na especificação do fabricante e descarte correto do usado.</p>
+      <a href="#orcamento">Adicionar ao orçamento →</a></article>
+  </div>
+</div></section>
+
+<section id="orcamento" style="padding-top:0"><div class="wrap">
+  <div class="budget" data-reveal>
+    <div class="budget-left">
+      <span class="eyebrow">Orçamento interativo</span>
+      <h2>Monte sua revisão <em>em 30 segundos</em></h2>
+      <p>Marque os serviços e veja o total estimado subir no conta-giros ao lado.
+      Valores ilustrativos; o orçamento final é fechado após a inspeção, sem compromisso.</p>
+      <div id="svc-list"></div>
+    </div>
+    <aside class="budget-right">
+      <svg class="gauge" viewBox="0 0 300 190" aria-hidden="true">
+        <path d="M30 160 A125 125 0 0 1 270 160" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="14"/>
+        <path id="gauge-arc" d="M30 160 A125 125 0 0 1 270 160" fill="none" stroke="url(#fireGrad)"
+          stroke-width="14" stroke-dasharray="393" stroke-dashoffset="393" stroke-linecap="round"
+          style="transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)"/>
+        <defs><linearGradient id="fireGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e63312"/><stop offset="1" stop-color="#ffb03a"/>
+        </linearGradient></defs>
+        <g class="needle" id="gauge-needle">
+          <line x1="150" y1="150" x2="150" y2="52" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle cx="150" cy="150" r="13" fill="#1a1a21" stroke="#ff7a1a" stroke-width="4"/>
+      </svg>
+      <div class="budget-total">
+        <span class="cap">Total estimado</span>
+        <b class="total" id="budget-total">R$ 0</b>
+        <p id="budget-summary">Nenhum serviço selecionado ainda.</p>
+      </div>
+      <p class="pick-label">Dia preferido</p>
+      <div class="chips" data-pick="day">
+        <button class="chip active" type="button">Amanhã</button>
+        <button class="chip" type="button">Quinta</button>
+        <button class="chip" type="button">Sexta</button>
+        <button class="chip" type="button">Sábado</button>
+      </div>
+      <p class="pick-label">Horário</p>
+      <div class="chips" data-pick="time">
+        <button class="chip" type="button">08:00</button>
+        <button class="chip active" type="button">09:30</button>
+        <button class="chip" type="button">13:30</button>
+        <button class="chip" type="button">15:30</button>
+      </div>
+      <a class="btn" href="#contato">Confirmar agendamento →</a>
+      <p class="budget-note" id="budget-when">Amanhã às 09:30 · inspeção sem compromisso</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="galeria" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">A oficina</span>
+    <h2>Estrutura de <em>concessionária</em>, preço de bairro</h2>
+  </div>
+  <div class="gallery" data-reveal>
+    <figure><img src="assets/portfolio/oficina-hero.jpg" alt="Box de serviço premium">
+      <figcaption><b>Boxes equipados</b><span>Elevadores e ferramental profissional</span></figcaption></figure>
+    <figure><img src="assets/portfolio/oficina-mecanico.jpg" alt="Mecânico trabalhando no motor">
+      <figcaption><b>Mão na massa</b><span>Torque conferido, serviço fotografado</span></figcaption></figure>
+    <figure><img src="assets/portfolio/oficina-hero.jpg" alt="Detalhe do carro no elevador" style="object-position:78% 30%">
+      <figcaption><b>Inspeção completa</b><span>Você vê o que a gente vê</span></figcaption></figure>
+    <figure><img src="assets/portfolio/oficina-mecanico.jpg" alt="Detalhe do trabalho mecânico" style="object-position:24% 72%">
+      <figcaption><b>Diagnóstico preciso</b><span>Trocar peça só com certeza</span></figcaption></figure>
+    <figure><img src="assets/portfolio/oficina-hero.jpg" alt="Interior da oficina à noite" style="object-position:18% 82%">
+      <figcaption><b>Entrega no prazo</b><span>Combinado é combinado</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Como funciona</span>
+    <h2>Do agendamento à <em>entrega</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step" data-reveal><b>01</b><h3>Agende online</h3><p>Monte o orçamento aqui e escolha dia e horário em segundos.</p></div>
+    <div class="step" data-reveal><b>02</b><h3>Inspeção filmada</h3><p>Checklist completo com foto e vídeo de cada item no seu WhatsApp.</p></div>
+    <div class="step" data-reveal><b>03</b><h3>Você aprova</h3><p>Nada é trocado sem seu OK. Orçamento fechado, sem letra miúda.</p></div>
+    <div class="step" data-reveal><b>04</b><h3>Entrega conferida</h3><p>Peças velhas devolvidas, garantia por escrito e carro lavado.</p></div>
+  </div>
+</div></section>
+
+<section id="duvidas" class="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <h2>Antes de trazer o carro, <em>tire suas dúvidas</em></h2>
+  </div>
+  <details data-reveal><summary>O orçamento é realmente sem compromisso?</summary>
+    <p>Sim. A inspeção e o orçamento fechado não custam nada nesta demonstração. Você só paga se aprovar o serviço.</p></details>
+  <details data-reveal><summary>Vocês parcelam?</summary>
+    <p>Sim, em até 12x no cartão, com as condições apresentadas junto do orçamento, sem surpresa.</p></details>
+  <details data-reveal><summary>Quanto tempo demora uma revisão?</summary>
+    <p>Revisões simples costumam sair no mesmo dia. Serviços maiores têm prazo combinado antes de começar.</p></details>
+  <details data-reveal><summary>Tem garantia?</summary>
+    <p>Peças e mão de obra com garantia por escrito, entregue junto da nota do serviço.</p></details>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap">
+  <div class="cta" data-reveal>
+    <div class="cta-bg"><img src="assets/portfolio/oficina-mecanico.jpg" alt=""></div>
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">Agende sua revisão</span>
+        <h2>Seu carro merece <em>esse cuidado</em></h2>
+        <p class="lead2">Preencha ao lado ou chame no WhatsApp. Respondemos em horário comercial
+        com a confirmação do seu horário.</p>
+        <ul class="check">
+          <li>Orçamento fechado antes de começar</li>
+          <li>Foto e vídeo do serviço no WhatsApp</li>
+          <li>Garantia por escrito</li>
+        </ul>
+      </div>
+      <form (ngSubmit)="enviar()">
+        <div class="form-fields" *ngIf="!enviado">
+          <h3>Solicitar agendamento</h3>
+          <p>Leva menos de 1 minuto.</p>
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" [(ngModel)]="nome" type="text" placeholder="Como podemos te chamar?" required>
+          <label for="whats">WhatsApp</label>
+          <input id="whats" name="whats" [(ngModel)]="whats" type="tel" placeholder="(00) 90000-0000" required>
+          <label for="interesse">Serviço principal</label>
+          <select id="interesse" name="interesse" [(ngModel)]="interesse">
+            <option>Revisão completa</option>
+            <option>Freios</option>
+            <option>Suspensão</option>
+            <option>Diagnóstico eletrônico</option>
+            <option>Ar-condicionado</option>
+            <option>Troca de óleo e filtros</option>
+            <option>Outro</option>
+          </select>
+          <button class="btn" type="submit">Enviar e agendar →</button>
+          <p class="form-note">Seus dados ficam só com a oficina. Sem spam.</p>
+        </div>
+        <div class="success" *ngIf="enviado" style="display:block">
+          <div class="ring">✓</div>
+          <h3>Recebido!</h3>
+          <p>Demonstração: na versão real, este pedido cai direto no WhatsApp/CRM da oficina.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div>
+    <a class="logo" href="#">TORQUE<span>.</span><small>Auto Center</small></a>
+    <p style="margin-top:16px">Av. Exemplo, 4000 · Zona industrial<br>Seg a Sex, 8h às 18h · Sáb, 8h às 13h</p>
+  </div>
+  <div>
+    <p><b>Contato</b><br>WhatsApp: (00) 90000-0000<br>E-mail: contato@exemplo.com.br</p>
+    <span class="demo-tag">Projeto demonstrativo · criado por EstebanHub</span>
+  </div>
+</div></footer>
+<a class="wa" href="#orcamento">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+  WhatsApp</a>

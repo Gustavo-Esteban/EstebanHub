@@ -1,0 +1,261 @@
+<div class="progress"></div>
+<div class="glow"></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="prism"></span><span>Prisma <b>Contábil</b><small>Contabilidade digital</small></span></a>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#simulador">Simulador</a>
+    <a href="#abertura">Abrir empresa</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn" href="#contato">Falar com contador</a>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="hero-media">
+    <img src="assets/portfolio/contabilidade-hero.jpg" alt="Reunião em escritório contábil moderno">
+    <img class="slide-b" src="assets/portfolio/contabilidade-equipe.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Contabilidade para quem está crescendo</span>
+    <h1>
+      <span class="line-mask"><span>Seus números,</span></span>
+      <span class="line-mask"><span class="grad">sob controle.</span></span>
+    </h1>
+    <div class="hero-sub">
+      <div>
+        <p class="lead">Abertura de empresa, impostos no regime certo, folha e financeiro
+        em um dashboard só. Você enxerga o caixa, a gente cuida da burocracia.</p>
+        <div class="hero-ctas" style="margin-top:32px">
+          <a class="btn" href="#simulador">Simular meu regime →</a>
+          <a class="btn ghost" href="#abertura">Abrir minha empresa</a>
+        </div>
+      </div>
+      <aside class="dash-card">
+        <span class="cap">Painel do cliente</span>
+        <b>Caixa, impostos e prazos</b>
+        <div class="spark" aria-hidden="true">
+          <i style="height:38%"></i><i style="height:55%;animation-delay:.2s"></i>
+          <i style="height:46%;animation-delay:.4s"></i><i style="height:68%;animation-delay:.6s"></i>
+          <i style="height:60%;animation-delay:.8s"></i><i style="height:82%;animation-delay:1s"></i>
+          <i style="height:100%;animation-delay:1.2s"></i>
+        </div>
+      </aside>
+    </div>
+    <div class="hero-bar">
+      <div><b><span data-count="100" data-suffix="%">0%</span></b><span>online, sem papelada</span></div>
+      <div><b><span data-count="24" data-suffix="h">0h</span></b><span>retorno em dia útil</span></div>
+      <div><b>1</b><span>dashboard para tudo</span></div>
+      <div><b>0</b><span>multa por esquecimento*</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee"><div class="marquee-track" id="marquee-track"></div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Serviços</span>
+    <h2>Contabilidade que <span class="grad">trabalha por você</span></h2>
+    <p>Do CNPJ ao fechamento do mês, com tecnologia e contador de verdade do outro lado.</p>
+  </div>
+  <div class="cards">
+    <article class="card" data-reveal><span class="tri"></span><span class="num">/ 01</span>
+      <h3>Abertura de empresa</h3><p>CNPJ, alvará e regime tributário certo desde o primeiro dia, sem você correr atrás de cartório.</p>
+      <a href="#abertura">Ver o passo a passo →</a></article>
+    <article class="card" data-reveal><span class="tri"></span><span class="num">/ 02</span>
+      <h3>Impostos e Simples</h3><p>Apuração mensal, guias organizadas e revisão de regime para não pagar além do necessário.</p>
+      <a href="#simulador">Simular meu caso →</a></article>
+    <article class="card" data-reveal><span class="tri"></span><span class="num">/ 03</span>
+      <h3>Folha e pró-labore</h3><p>Admissões, folha, encargos e pró-labore calculados e avisados antes do vencimento.</p>
+      <a href="#contato">Falar com a equipe →</a></article>
+    <article class="card" data-reveal><span class="tri"></span><span class="num">/ 04</span>
+      <h3>Financeiro (BPO)</h3><p>Contas a pagar e receber, conciliação e fluxo de caixa organizados para você decidir.</p>
+      <a href="#contato">Organizar meu caixa →</a></article>
+    <article class="card" data-reveal><span class="tri"></span><span class="num">/ 05</span>
+      <h3>Migração de contador</h3><p>Trocamos sua contabilidade sem dor de cabeça e sem interromper suas obrigações.</p>
+      <a href="#contato">Migrar agora →</a></article>
+    <article class="card" data-reveal><span class="tri"></span><span class="num">/ 06</span>
+      <h3>MEI que cresceu</h3><p>Estourou o limite do MEI? Fazemos a transição para ME com planejamento, sem susto.</p>
+      <a href="#simulador">Ver se é minha hora →</a></article>
+  </div>
+</div></section>
+
+<section id="simulador" style="padding-top:0"><div class="wrap">
+  <div class="sim" data-reveal>
+    <div>
+      <span class="eyebrow">Simulador de regime</span>
+      <h2>MEI ou Simples: <span class="grad">quanto você pagaria?</span></h2>
+      <p class="lead2">Arraste o faturamento, escolha o tipo de empresa e compare a estimativa
+      mensal de imposto nos dois regimes.</p>
+      <div class="field">
+        <label>Faturamento mensal <output id="out-fat">R$ 15.000</output></label>
+        <input type="range" id="in-fat" min="2000" max="120000" step="1000" value="15000">
+      </div>
+      <p class="pick-label">Tipo de empresa</p>
+      <div class="chips" data-pick="tipo">
+        <button class="chip active" type="button">Serviços</button>
+        <button class="chip" type="button">Comércio</button>
+      </div>
+      <p class="sim-note">Estimativa ilustrativa com alíquotas iniciais simplificadas, sem considerar
+      folha, anexos, Fator R ou particularidades do seu CNAE. O cálculo real é feito na análise gratuita.</p>
+    </div>
+    <div class="sim-result">
+      <span class="cap">Leitura do simulador</span>
+      <b class="verdict" id="out-verdict">Você já passou do <span class="grad">MEI</span></b>
+      <p id="out-desc">Acima do limite anual do MEI, o caminho é migrar para ME no Simples Nacional.</p>
+      <div class="compare">
+        <div class="row"><span>MEI</span>
+          <div class="track"><div class="fill mei" id="bar-mei"></div></div>
+          <span class="val dim" id="val-mei">—</span></div>
+        <div class="row"><span>Simples</span>
+          <div class="track"><div class="fill simples" id="bar-simples"></div></div>
+          <span class="val" id="val-simples">R$ 900/mês</span></div>
+      </div>
+      <a class="btn" href="#contato">Receber análise gratuita →</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="abertura" style="padding-top:0"><div class="wrap">
+  <div class="split">
+    <div data-reveal>
+      <span class="eyebrow">Abertura de empresa</span>
+      <h2 class="disp" style="font-size:clamp(2.6rem,5.4vw,4.6rem);font-weight:700;margin:18px 0 15px">
+        Do zero ao CNPJ, <span style="background:linear-gradient(95deg,var(--cyan),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent">sem fila</span></h2>
+      <p class="lead2">Marque o que você já tem e veja o quanto falta para sua empresa nascer.
+      A Prisma cuida de cada etapa com você.</p>
+      <ul class="check">
+        <li>Escolha do regime antes de abrir, para não pagar a mais</li>
+        <li>Contrato social e registros acompanhados por contador</li>
+        <li>Certificado digital e conta PJ orientados passo a passo</li>
+      </ul>
+      <a class="btn" href="#contato">Começar minha abertura →</a>
+    </div>
+    <div class="check-panel" data-reveal>
+      <h3>Checklist de abertura</h3>
+      <p>Toque nos itens que você já resolveu.</p>
+      <div class="progress-line"><i id="check-fill"></i></div>
+      <p class="progress-cap" id="check-cap">0% pronto para abrir</p>
+      <div id="check-list">
+        <div class="check-item"><span class="box">✓</span><div><b>Nome e atividade definidos</b><span>O que a empresa vende e para quem</span></div></div>
+        <div class="check-item"><span class="box">✓</span><div><b>Endereço comercial</b><span>Próprio, virtual ou coworking</span></div></div>
+        <div class="check-item"><span class="box">✓</span><div><b>Sócios e capital social</b><span>Quem entra e com quanto</span></div></div>
+        <div class="check-item"><span class="box">✓</span><div><b>Regime tributário escolhido</b><span>MEI, Simples ou outro, com simulação</span></div></div>
+        <div class="check-item"><span class="box">✓</span><div><b>Documentos pessoais</b><span>RG, CPF e comprovante de endereço</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Por dentro</span>
+    <h2>Tecnologia com <span class="grad">gente de verdade</span></h2>
+  </div>
+  <div class="gallery" data-reveal>
+    <figure><img src="assets/portfolio/contabilidade-hero.jpg" alt="Reunião na Prisma Contábil">
+      <figcaption><b>Reunião de fechamento</b><span>Seus números explicados, sem juridiquês contábil</span></figcaption></figure>
+    <figure><img src="assets/portfolio/contabilidade-equipe.jpg" alt="Dashboard financeiro">
+      <figcaption><b>Dashboard ao vivo</b><span>Caixa e impostos em tempo real</span></figcaption></figure>
+    <figure><img src="assets/portfolio/contabilidade-hero.jpg" alt="Escritório Prisma" style="object-position:78% 30%">
+      <figcaption><b>Atendimento humano</b><span>Contador que conhece sua empresa</span></figcaption></figure>
+    <figure><img src="assets/portfolio/contabilidade-equipe.jpg" alt="Análise de indicadores" style="object-position:24% 72%">
+      <figcaption><b>Indicadores claros</b><span>Margem, caixa e impostos sob controle</span></figcaption></figure>
+    <figure><img src="assets/portfolio/contabilidade-hero.jpg" alt="Cidade ao entardecer" style="object-position:16% 70%">
+      <figcaption><b>100% online</b><span>Atendemos empresas de todo o Brasil</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Como funciona</span>
+    <h2>Trocar de contador <span class="grad">sem trauma</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step" data-reveal><b>01</b><h3>Análise gratuita</h3><p>Entendemos sua empresa, regime atual e onde está vazando dinheiro.</p></div>
+    <div class="step" data-reveal><b>02</b><h3>Proposta clara</h3><p>Mensalidade fechada, sem taxa escondida e sem letra miúda.</p></div>
+    <div class="step" data-reveal><b>03</b><h3>Migração assistida</h3><p>Buscamos documentos e senhas com o contador anterior por você.</p></div>
+    <div class="step" data-reveal><b>04</b><h3>Rotina no piloto</h3><p>Guias, prazos e folha avisados no dashboard e no WhatsApp.</p></div>
+  </div>
+</div></section>
+
+<section id="duvidas" class="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" data-reveal>
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <h2>Perguntas de quem está <span class="grad">decidindo</span></h2>
+  </div>
+  <details data-reveal><summary>Quanto custa a mensalidade?</summary>
+    <p>Depende do regime, faturamento e folha. Na análise gratuita você recebe o valor fechado,
+    sem taxa escondida, antes de qualquer compromisso.</p></details>
+  <details data-reveal><summary>Estourei o limite do MEI. E agora?</summary>
+    <p>Você precisa migrar para ME e, dependendo do quanto passou, pode haver imposto retroativo.
+    Fazemos a transição com planejamento para minimizar o impacto.</p></details>
+  <details data-reveal><summary>Vocês atendem minha cidade?</summary>
+    <p>Sim, o atendimento é 100% online para empresas de todo o Brasil, com contador dedicado no WhatsApp.</p></details>
+  <details data-reveal><summary>Trocar de contador dá trabalho?</summary>
+    <p>Para você, quase nenhum: cuidamos da migração de documentos e acessos com o contador anterior.</p></details>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap">
+  <div class="cta" data-reveal>
+    <div class="cta-bg"><img src="assets/portfolio/contabilidade-equipe.jpg" alt=""></div>
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">Análise gratuita</span>
+        <h2>Descubra se você paga <span class="grad">imposto a mais</span></h2>
+        <p class="lead2" style="color:#d7e4fb">Preencha ao lado ou chame no WhatsApp.
+        Analisamos seu regime e mostramos os números, sem compromisso.</p>
+        <ul class="check">
+          <li>Análise do regime atual sem custo</li>
+          <li>Mensalidade fechada e transparente</li>
+          <li>Migração cuidada pela nossa equipe</li>
+        </ul>
+      </div>
+      <form (ngSubmit)="enviar()">
+        <div class="form-fields" *ngIf="!enviado">
+          <h3>Solicitar análise</h3>
+          <p>Leva menos de 1 minuto.</p>
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" [(ngModel)]="nome" type="text" placeholder="Como podemos te chamar?" required>
+          <label for="whats">WhatsApp</label>
+          <input id="whats" name="whats" [(ngModel)]="whats" type="tel" placeholder="(00) 90000-0000" required>
+          <label for="interesse">O que você precisa?</label>
+          <select id="interesse" name="interesse" [(ngModel)]="interesse">
+            <option>Abrir empresa</option>
+            <option>Migrar de contador</option>
+            <option>Sair do MEI</option>
+            <option>Revisar impostos</option>
+            <option>Folha de pagamento</option>
+            <option>Outro</option>
+          </select>
+          <button class="btn" type="submit">Enviar e analisar →</button>
+          <p class="form-note">Seus dados ficam só com a Prisma. Sem spam.</p>
+        </div>
+        <div class="success" *ngIf="enviado" style="display:block">
+          <div class="ring">✓</div>
+          <h3>Recebido!</h3>
+          <p>Demonstração: na versão real, este pedido cai direto no WhatsApp/CRM do escritório.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div>
+    <a class="logo" href="#"><span class="prism"></span><span>Prisma <b>Contábil</b><small>Contabilidade digital</small></span></a>
+    <p style="margin-top:18px">Av. Exemplo, 4000 · Centro<br>Seg a Sex, 9h às 18h · 100% online</p>
+  </div>
+  <div>
+    <p><b>Contato</b><br>WhatsApp: (00) 90000-0000<br>E-mail: contato@exemplo.com.br</p>
+    <span class="demo-tag">Projeto demonstrativo · criado por EstebanHub</span>
+    <p style="margin-top:14px;font-size:.8rem">*Com as obrigações entregues pela Prisma dentro do prazo.</p>
+  </div>
+</div></footer>
+<a class="wa" href="#contato"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a>

@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, afterNextRender, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
 import { firstValueFrom } from 'rxjs';
+import { NICHOS } from './nichos/nichos.catalog';
 
 @Component({
   selector: 'app-portfolio-list',
@@ -15,6 +16,30 @@ import { firstValueFrom } from 'rxjs';
         <div class="container">
           <h1>Nosso Portfólio</h1>
           <p>Conheça alguns dos projetos que desenvolvemos com dedicação e expertise</p>
+        </div>
+      </section>
+
+      <!-- Modelos por nicho -->
+      <section class="nichos-section">
+        <div class="container">
+          <div class="nichos-head">
+            <span class="eyebrow">Modelos por nicho</span>
+            <h2>Veja como ficaria o site do seu negócio</h2>
+            <p>{{ nichos.length }} landing pages completas e interativas, cada uma com identidade própria. Clique e navegue como se fosse o seu cliente.</p>
+          </div>
+          <div class="nichos-grid">
+            <a class="nicho-card" *ngFor="let n of nichos" [routerLink]="['/portfolio', n.slug]">
+              <div class="nicho-img">
+                <img [src]="n.imagem" [alt]="'Modelo de site para ' + n.nicho" loading="lazy">
+                <span class="nicho-tag">{{ n.nicho }}</span>
+              </div>
+              <div class="nicho-body">
+                <h3>{{ n.marca }}</h3>
+                <p>{{ n.interacao }}</p>
+                <span class="nicho-cta">Ver modelo ao vivo →</span>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -139,6 +164,123 @@ import { firstValueFrom } from 'rxjs';
       opacity: 0.85;
       max-width: 600px;
       margin: 0 auto;
+    }
+
+    .nichos-section {
+      padding: 70px 20px 30px;
+    }
+
+    .nichos-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .nichos-head .eyebrow {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: #f0f0ff;
+      color: #4f46e5;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .nichos-head h2 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin: 16px 0 12px;
+    }
+
+    .nichos-head p {
+      color: #6b7280;
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .nichos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .nicho-card {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .nicho-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.15);
+    }
+
+    .nicho-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+
+    .nicho-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    .nicho-card:hover .nicho-img img {
+      transform: scale(1.07);
+    }
+
+    .nicho-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.95);
+      color: #4f46e5;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nicho-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .nicho-body h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .nicho-body p {
+      margin: 0 0 14px;
+      color: #6b7280;
+      font-size: 14px;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .nicho-cta {
+      color: #6366f1;
+      font-weight: 600;
+      font-size: 14px;
     }
 
     .filters-section {
@@ -366,21 +508,24 @@ import { firstValueFrom } from 'rxjs';
       .page-header h1 { font-size: 32px; }
       .page-header p { font-size: 16px; }
       .projects-grid { grid-template-columns: 1fr; }
+      .nichos-head h2 { font-size: 26px; }
     }
   `]
 })
-export class PortfolioListComponent implements OnInit {
+export class PortfolioListComponent {
+  private readonly cdr = inject(ChangeDetectorRef);
   projects: any[] = [];
   filteredProjects: any[] = [];
   activeFilter = 'all';
-  loading = false;
+  readonly nichos = NICHOS;
+  loading = true;
 
-  constructor(private api: ApiService) {}
-
-  ngOnInit() { this.loadProjects(); }
+  constructor(private api: ApiService) {
+    // Só no navegador: a página é gerada no build e não deve congelar dados da API.
+    afterNextRender(() => { this.loadProjects(); });
+  }
 
   async loadProjects() {
-    this.loading = true;
     try {
       this.projects = await firstValueFrom(this.api.get<any[]>('projects'));
       this.applyFilter();
@@ -388,6 +533,7 @@ export class PortfolioListComponent implements OnInit {
       // Error handled silently on public pages
     } finally {
       this.loading = false;
+      this.cdr.markForCheck();
     }
   }
 
