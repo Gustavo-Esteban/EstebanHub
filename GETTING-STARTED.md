@@ -32,7 +32,7 @@ A **Fase 1 - Setup Inicial** está completa:
 1. Abra o guia: **[docs/ENVIRONMENT-SETUP.md](docs/ENVIRONMENT-SETUP.md)**
 2. Configure:
    - `backend/.env` (com as credenciais do Supabase)
-   - `frontend/src/environments/environment.ts` (com URL e anon key)
+   - `frontend/src/environments/environment.ts` (com URL e chave publicável)
 
 ### Passo 3: Testar se está funcionando (2 minutos)
 

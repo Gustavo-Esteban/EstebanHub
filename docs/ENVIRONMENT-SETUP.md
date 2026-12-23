@@ -24,7 +24,7 @@ NODE_ENV=development
 
 # Supabase
 SUPABASE_URL=https://xxxxxxxxxxx.supabase.co
-SUPABASE_SERVICE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+SUPABASE_SERVICE_KEY=sb_secret_...
 
 # JWT
 JWT_SECRET=sua-chave-secreta-super-segura-aqui
@@ -45,9 +45,8 @@ FRONTEND_URL=http://localhost:4200
 ### Obter Credenciais
 
 **SUPABASE_URL e SUPABASE_SERVICE_KEY:**
-1. Dashboard Supabase > Settings > API
-2. **Project URL** = `SUPABASE_URL`
-3. **service_role** key = `SUPABASE_SERVICE_KEY` (⚠️ NUNCA exponha!)
+1. Settings > Data API: **Project URL**, só até `.supabase.co` = `SUPABASE_URL`
+2. Settings > API Keys: **Secret key** (`sb_secret_...`) = `SUPABASE_SERVICE_KEY` (⚠️ NUNCA exponha!)
 
 **JWT_SECRET:**
 - Gere uma string aleatória segura:
@@ -89,7 +88,7 @@ Edite o arquivo `frontend/src/environments/environment.ts`:
 export const environment = {
   production: false,
   supabaseUrl: 'https://xxxxxxxxxxx.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...', // anon/public key
+  supabasePublishableKey: 'sb_publishable_...', // chave pública
   apiUrl: 'http://localhost:3000/api',
 };
 ```
@@ -102,17 +101,16 @@ Para produção, crie ou edite `frontend/src/environments/environment.prod.ts`:
 export const environment = {
   production: true,
   supabaseUrl: 'https://xxxxxxxxxxx.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+  supabasePublishableKey: 'sb_publishable_...',
   apiUrl: 'https://api.estebanhub.com/api', // URL da API em produção
 };
 ```
 
 ### Obter Credenciais
 
-**supabaseUrl e supabaseAnonKey:**
-1. Dashboard Supabase > Settings > API
-2. **Project URL** = `supabaseUrl`
-3. **anon / public** key = `supabaseAnonKey` (✅ seguro expor no frontend)
+**supabaseUrl e supabasePublishableKey:**
+1. Settings > Data API: **Project URL**, só até `.supabase.co` = `supabaseUrl`
+2. Settings > API Keys: **Publishable key** (`sb_publishable_...`) = `supabasePublishableKey` (✅ seguro expor no frontend)
 
 **apiUrl:**
 - Desenvolvimento: `http://localhost:3000/api`
@@ -166,7 +164,7 @@ npm run dev:ssr
 
 ### ✅ PODE EXPOR (frontend):
 - `SUPABASE_URL`
-- `SUPABASE_ANON_KEY` (key pública)
+- `supabasePublishableKey` (chave pública)
 
 ### .gitignore
 
@@ -191,7 +189,7 @@ PORT=3000
 NODE_ENV=development
 
 SUPABASE_URL=https://abcdefghijklmnop.supabase.co
-SUPABASE_SERVICE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFiY2RlZmdoaWprbG1ub3AiLCJyb2xlIjoic2VydmljZV9yb2xlIiwiaWF0IjoxNjc4OTAwMDAwLCJleHAiOjE5OTQ0NzYwMDB9.exemplo123
+SUPABASE_SERVICE_KEY=sb_secret_...
 
 JWT_SECRET=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6
 JWT_EXPIRES_IN=7d
@@ -212,7 +210,7 @@ FRONTEND_URL=http://localhost:4200
 export const environment = {
   production: false,
   supabaseUrl: 'https://abcdefghijklmnop.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFiY2RlZmdoaWprbG1ub3AiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTY3ODkwMDAwMCwiZXhwIjoxOTk0NDc2MDAwfQ.exemplo456',
+  supabasePublishableKey: 'sb_publishable_...',
   apiUrl: 'http://localhost:3000/api',
 };
 ```

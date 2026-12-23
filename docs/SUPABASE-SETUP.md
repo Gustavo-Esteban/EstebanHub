@@ -9,7 +9,7 @@ Este guia contém as instruções passo a passo para configurar o projeto Supaba
 3. Clique em "New Project"
 4. Preencha:
    - **Name:** EstebanHub
-   - **Database Password:** Gu070899#gu#
+   - **Database Password:** (gere uma senha forte e guarde no seu gerenciador de senhas)
    - **Region:** South America (São Paulo) ou mais próximo
 5. Clique em "Create new project"
 6. Aguarde 2-3 minutos até o projeto ficar pronto
@@ -27,7 +27,7 @@ Este guia contém as instruções passo a passo para configurar o projeto Supaba
 - ✅ 5 tabelas (projects, testimonials, leads, services, settings)
 - ✅ Indexes para performance
 - ✅ Triggers de `updated_at` automático
-- ✅ Row Level Security (RLS) com policies públicas e admin
+- ✅ Row Level Security (RLS) ligado: só a API acessa os dados
 - ✅ 1 registro inicial na tabela `settings`
 
 ## 3. Configurar Storage (Buckets de Imagens)
@@ -41,7 +41,7 @@ Este guia contém as instruções passo a passo para configurar o projeto Supaba
 - ✅ Bucket `project-images` (imagens de projetos)
 - ✅ Bucket `client-photos` (fotos de clientes/depoimentos)
 - ✅ Bucket `assets` (logos, ícones, etc)
-- ✅ Policies de leitura pública e upload/delete apenas autenticados
+- ✅ Imagens abertas pela URL; enviar e apagar só pela API
 
 ### 3.1 Verificar Buckets
 
@@ -63,41 +63,32 @@ Este guia contém as instruções passo a passo para configurar o projeto Supaba
 
 **IMPORTANTE:** Este será o usuário admin que você usará para fazer login no painel administrativo do EstebanHub.
 
+### 4.1 Liberar o painel só para esse usuário
+
+1. No **SQL Editor**, crie outra query ("+")
+2. Copie TODO o conteúdo do arquivo `supabase-seguranca.sql`
+3. Troque `SEU-EMAIL-AQUI` pelo e-mail do usuário criado acima
+4. Execute (Run)
+
+### 4.2 Fechar o cadastro de novos usuários
+
+1. Vá em **Authentication** > **Sign In / Providers**
+2. Desligue **Allow new users to sign up**
+3. Clique em "Save changes"
+
 ## 5. Obter Credenciais (API Keys)
 
-Agora você precisa pegar as credenciais para configurar o projeto:
+> ⚠️ **Nunca escreva chaves ou senhas neste arquivo.** O repositório é público. Guarde-as no seu gerenciador de senhas.
 
-1. Vá em **Settings** > **API** (menu lateral esquerdo)
-2. Você verá:
+A **Project URL** fica em **Settings** > **Data API** (use só até `.supabase.co`). As chaves ficam em **Settings** > **API Keys**.
 
-### Project URL
-```
-https://xxxxxxxxxxx.supabase.co
-```
-**Copie e guarde!** (você vai usar no `.env`)
-https://lbpqesthwtzihiccqtdd.supabase.co
+| Valor | Onde usar | Pode ser público? |
+|---|---|---|
+| **Project URL** (`https://xxxxxxxxxxx.supabase.co`) | Backend e frontend | Sim |
+| **Publishable key** (`sb_publishable_...`) | Frontend | Sim |
+| **Secret key** (`sb_secret_...`) | Só no backend (`.env` ou painel do Render) | **Não, nunca** |
 
-### API Keys
-
-**anon / public:**
-```
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz... (longo)
-```
-
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxicHFlc3Rod3R6aWhpY2NxdGRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEyODg3MjMsImV4cCI6MjA4Njg2NDcyM30.zO2hBsmjE6M3B7caSFlMaTc-B7orEeyjGLjiUosAQlM
-
-
-**Copie e guarde!** (key pública - vai no frontend)
-
-**service_role / secret:**
-```
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz... (longo, diferente)
-```
-
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxicHFlc3Rod3R6aWhpY2NxdGRkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTI4ODcyMywiZXhwIjoyMDg2ODY0NzIzfQ.pJfxiv5EyUwY-1Ub8zoA63Z-NDNAOpcRP4x_pd-n5eE
-
-
-**Copie e guarde!** (key privada - NUNCA exponha publicamente, só no backend!)
+As chaves antigas (`anon` e `service_role`) devem ficar desativadas.
 
 ## 6. Verificar se está tudo OK
 
@@ -116,9 +107,8 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxicHFlc3R
 1. Clique em qualquer tabela (ex: `projects`)
 2. Clique na aba **Policies**
 3. Você deve ver:
-   - "Public can view published projects"
-   - "Authenticated users can manage projects"
    - ✅ RLS enabled
+   - Nenhuma policy (só a API acessa os dados)
 
 ### 6.3 Verificar Storage
 
@@ -127,9 +117,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxicHFlc3R
    - project-images
    - client-photos
    - assets
-3. Clique em qualquer bucket
-4. Clique em **Policies** (canto superior direito)
-5. Deve ter 4 policies (SELECT, INSERT, UPDATE, DELETE)
+3. Os 3 devem estar marcados como **Public**
 
 ### 6.4 Verificar Usuário Admin
 
@@ -161,14 +149,12 @@ Consulte o arquivo `ENVIRONMENT-SETUP.md` para configurar as variáveis de ambie
 - Se der "already exists", significa que já foi criado (pode ignorar)
 - Tente executar novamente ou execute linha por linha
 
-### RLS não funciona
+### Painel mostra erro 403
 
-**Problema:** Admin não consegue criar/editar dados
+**Problema:** o login funciona, mas o painel não carrega nem salva dados
 
 **Solução:**
-- Verifique se o usuário está autenticado (token válido)
-- Confirme que as policies estão ativas (Table Editor > Policies)
-- Teste com o service_role key no backend (bypass RLS)
+- O usuário não tem o papel de admin. Execute `supabase-seguranca.sql` com o e-mail dele
 
 ### Storage não funciona
 
@@ -176,7 +162,7 @@ Consulte o arquivo `ENVIRONMENT-SETUP.md` para configurar as variáveis de ambie
 
 **Solução:**
 - Verifique se os buckets foram criados (Storage)
-- Confirme que as policies estão ativas (bucket > Policies)
+- Confirme que o usuário tem o papel de admin (passo 4.1)
 - Teste com um arquivo pequeno (<1MB) primeiro
 
 ---

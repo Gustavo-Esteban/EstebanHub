@@ -2,17 +2,16 @@ import {
   Injectable,
   CanActivate,
   ExecutionContext,
+  ForbiddenException,
   UnauthorizedException,
   Inject,
 } from '@nestjs/common';
-import { SupabaseClient } from '@supabase/supabase-js';
+import { SupabaseClient, User } from '@supabase/supabase-js';
 import { SUPABASE_CLIENT } from '../../config/supabase.config';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
-  constructor(
-    @Inject(SUPABASE_CLIENT) private supabase: SupabaseClient,
-  ) {}
+  constructor(@Inject(SUPABASE_CLIENT) private supabase: SupabaseClient) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
@@ -22,6 +21,20 @@ export class JwtAuthGuard implements CanActivate {
       throw new UnauthorizedException('Token not found');
     }
 
+    const user = await this.getUser(token);
+
+    // Ter conta não basta. O papel vem de app_metadata, que o próprio usuário não
+    // consegue alterar (user_metadata ele consegue). Ver docs/supabase-seguranca.sql.
+    if (user.app_metadata?.role !== 'admin') {
+      throw new ForbiddenException('Admin access required');
+    }
+
+    // Anexa o usuário ao request para uso posterior
+    request.user = user;
+    return true;
+  }
+
+  private async getUser(token: string): Promise<User> {
     try {
       const { data, error } = await this.supabase.auth.getUser(token);
 
@@ -29,9 +42,7 @@ export class JwtAuthGuard implements CanActivate {
         throw new UnauthorizedException('Invalid token');
       }
 
-      // Anexa o usuário ao request para uso posterior
-      request.user = data.user;
-      return true;
+      return data.user;
     } catch (error) {
       throw new UnauthorizedException('Invalid token');
     }

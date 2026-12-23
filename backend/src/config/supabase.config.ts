@@ -7,7 +7,10 @@ export const supabaseProvider = {
   provide: SUPABASE_CLIENT,
   useFactory: (configService: ConfigService): SupabaseClient => {
     const supabaseUrl = configService.get<string>('SUPABASE_URL');
-    const supabaseKey = configService.get<string>('SUPABASE_SERVICE_KEY');
+    // Copiar a chave do painel do Supabase pode trazer uma quebra de linha junto.
+    const supabaseKey = configService
+      .get<string>('SUPABASE_SERVICE_KEY')
+      ?.replace(/\s/g, '');
 
     if (!supabaseUrl || !supabaseKey) {
       throw new Error('Supabase URL and Service Key must be provided');
